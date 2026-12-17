@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "todbot-browser": {
+      "command": "python",
+      "args": [
+        "d:\\LEARN\\AI Local\\Tod Workflow Design\\day-1-foundation\\integrations\\todbot-imagegen\\mcp_browser_server.py"
+      ]
+    }
+  }
+}

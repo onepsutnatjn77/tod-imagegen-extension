@@ -1,0 +1,99 @@
+{
+  "chatgpt": {
+    "name": "ChatGPT",
+    "url": "https://chatgpt.com/",
+    "models": [
+      "default",
+      "dall-e-3"
+    ],
+    "capabilities": [
+      "image",
+      "edit",
+      "chat"
+    ]
+  },
+  "mai": {
+    "name": "Microsoft MAI",
+    "url": "https://playground.microsoft.ai/chat?model=mai-image-2-6",
+    "models": [
+      "MAI-Image-2.6",
+      "MAI-Image-2.6-Flash"
+    ],
+    "capabilities": [
+      "image",
+      "edit"
+    ]
+  },
+  "gemini": {
+    "name": "Gemini",
+    "url": "https://gemini.google.com/app?hl=en",
+    "models": [
+      "default",
+      "imagen-3"
+    ],
+    "capabilities": [
+      "image",
+      "edit",
+      "chat"
+    ]
+  },
+  "flow": {
+    "name": "Google Flow",
+    "url": "https://flow.google.com/project/ed54d824-87e6-408b-b53d-d9ec5a27a9a1",
+    "models": [
+      "default",
+      "Nano Banana 3",
+      "Nano Banana 2.1"
+    ],
+    "capabilities": [
+      "image",
+      "edit"
+    ]
+  },
+  "qwen": {
+    "name": "Qwen",
+    "url": "https://chat.qwen.ai/",
+    "models": [
+      "default"
+    ],
+    "capabilities": [
+      "image",
+      "edit"
+    ]
+  },
+  "arena": {
+    "name": "Arena Direct",
+    "url": "https://arena.ai/image/direct?model_a=max",
+    "models": [
+      "max",
+      "flux-schnell",
+      "flux-dev",
+      "ideogram-2",
+      "recraft-v3"
+    ],
+    "capabilities": [
+      "image",
+      "chat"
+    ]
+  },
+  "gemini-watermark": {
+    "name": "Gemini Watermark Remover",
+    "url": "https://geminiwatermarkremover.io/",
+    "models": [
+      "default"
+    ],
+    "capabilities": [
+      "watermark"
+    ]
+  },
+  "photoroom": {
+    "name": "PhotoRoom",
+    "url": "https://www.photoroom.com/tools/background-remover",
+    "models": [
+      "default"
+    ],
+    "capabilities": [
+      "bg"
+    ]
+  }
+}

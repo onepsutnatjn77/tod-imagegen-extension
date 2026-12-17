@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>TodBotAgent</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">
+    <div class="logo">
+      <span class="icon">🐴</span>
+      <span class="title">TodBotAgent</span>
+    </div>
+    <span class="status-pill" id="bridge-status">Kiểm tra...</span>
+  </div>
+
+  <div class="content">
+    <div class="card">
+      <div class="card-label">Trạng thái Bridge Server</div>
+      <div class="server-url">http://127.0.0.1:54321</div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Site hiện tại</div>
+      <div class="turn-meta">
+        <span id="active-site">Đang kiểm tra...</span>
+      </div>
+    </div>
+
+    <div class="card" id="pinterest-card" style="display: none;">
+      <div class="card-label">Tuỳ chọn Pinterest</div>
+      <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; color: #f1f5f9;">
+        <input type="checkbox" id="toggle-capture-all">
+        <span>Lấy cả feed gợi ý</span>
+      </label>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Turn cuối cùng đã lưu</div>
+      <div class="turn-meta">
+        <span id="turn-id">Chưa có dữ liệu</span>
+        <span id="turn-chars">0 ký tự</span>
+      </div>
+      <div class="turn-meta">
+        <span id="turn-source">Turn cuối từ: —</span>
+      </div>
+      <div class="preview-box" id="turn-preview">
+        Chưa có câu trả lời nào được nhận từ ChatGPT/Gemini...
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="btn-refresh" class="btn primary">Làm mới dữ liệu</button>
+      <button id="btn-copy" class="btn secondary">Copy câu trả lời</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

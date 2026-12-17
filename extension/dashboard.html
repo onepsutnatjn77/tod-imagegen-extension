@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TodBotAgent ImageGen</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-icon" aria-hidden="true">✦</div>
+    <div class="brand"><strong>TodBotAgent</strong><span>IMAGEGEN · STUDIO</span></div>
+    <button id="refresh" class="icon-button" title="Kiểm tra lại" aria-label="Kiểm tra lại">↻</button>
+  </header>
+  <main>
+    <section class="connection" aria-labelledby="bridge-heading">
+      <div class="connection-top"><div><div class="eyebrow">KẾT NỐI</div><h1 id="bridge-heading">Bridge <span class="address">127.0.0.1:5683</span></h1></div><span id="bridge-badge" class="badge pending"><i></i>Đang kiểm tra</span></div>
+      <p id="bridge-detail" class="detail" role="status">Đang kiểm tra kết nối…</p>
+      <div class="signals"><span><i id="worker-dot" class="dot pending"></i><span id="worker-label">Worker: đang kiểm tra</span></span><span id="jobs-count">0 tab tác vụ</span></div>
+    </section>
+
+    <section class="section" aria-labelledby="sites-heading">
+      <div class="section-head"><div><h2 id="sites-heading">Trang hỗ trợ</h2><p>Chọn để mở trang và đăng nhập nếu cần.</p></div><span class="section-count">07</span></div>
+      <div id="sites" class="site-list"></div>
+      <p class="hint">Số tab chỉ cho biết trang đang mở, chưa xác nhận trạng thái đăng nhập.</p>
+    </section>
+
+    <section class="section jobs-section" aria-labelledby="jobs-heading">
+      <div class="section-head"><div><h2 id="jobs-heading">Tác vụ của extension</h2><p>Những tab job đang còn mở trong trình duyệt này.</p></div></div>
+      <div id="jobs" class="jobs-list"><p class="empty">Chưa có tab tác vụ.</p></div>
+    </section>
+
+    <section class="section" aria-labelledby="settings-heading">
+      <div class="section-head"><div><h2 id="settings-heading">Cài đặt</h2><p>Áp dụng cho các tác vụ tiếp theo.</p></div></div>
+      <div class="setting-row"><div><label for="shield">Hỗ trợ Gemini / Qwen / Flow chạy nền</label><p>Bật mô phỏng focus bằng debugger. Chrome có thể hiện thông báo gỡ lỗi.</p></div><label class="switch"><input type="checkbox" id="shield" disabled><span></span></label></div>
+      <div class="setting-row"><div><label for="dev-mode">Dev Mode (MCP đọc/điều khiển trình duyệt)</label><p id="dev-mode-note">Đang tắt. Chỉ bật khi cần AI kiểm tra/test trực tiếp trên Chrome.</p></div><label class="switch"><input type="checkbox" id="dev-mode" disabled><span></span></label></div>
+      <div class="setting-row interval"><div><label for="refresh-rate">Tự kiểm tra trạng thái</label><p>Chỉ khi bảng điều khiển đang mở.</p></div><select id="refresh-rate" aria-label="Khoảng thời gian kiểm tra" disabled><option value="5">5 giây</option><option value="15">15 giây</option><option value="30">30 giây</option></select></div>
+      <p id="settings-message" class="settings-message" role="status"></p>
+      <button id="advanced" class="text-button">Xem hướng dẫn chạy nền <span aria-hidden="true">↗</span></button>
+    </section>
+  </main>
+  <footer><span>Chỉ kết nối bridge trên máy này</span><span id="version"></span></footer>
+</body>
+</html>

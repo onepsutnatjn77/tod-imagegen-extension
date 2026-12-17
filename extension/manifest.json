@@ -1,0 +1,153 @@
+{
+  "manifest_version": 3,
+  "name": "TodBotAgent ImageGen · Studio",
+  "version": "1.11.0",
+  "description": "Tạo ảnh, chỉnh ảnh, xóa nền và trả lời văn bản qua các trang AI.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "tabs",
+    "scripting",
+    "debugger"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://*.oaiusercontent.com/*",
+    "https://*.openai.com/*",
+    "https://playground.microsoft.ai/*",
+    "https://gemini.google.com/*",
+    "https://flow.google.com/*",
+    "https://*.googleusercontent.com/*",
+    "https://chat.qwen.ai/*",
+    "https://arena.ai/*",
+    "https://geminiwatermarkremover.io/*",
+    "https://fal.ai/*",
+    "https://*.fal.media/*",
+    "https://messages-prod.27c852f3500f38c1e7786e2c9ff9e48f.r2.cloudflarestorage.com/*",
+    "https://img.alicdn.com/*",
+    "https://qwen-chat.oss-ap-southeast-1.aliyuncs.com/*",
+    "https://*.behance.net/*",
+    "https://mir-s3-cdn-cf.behance.net/*",
+    "https://*.zcool.com.cn/*",
+    "https://*.zcool.cn/*",
+    "http://127.0.0.1:5683/*"
+  ],
+  "background": {
+    "service_worker": "imagegen_bg.js"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_title": "TodBotAgent ImageGen",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png"
+    },
+    "default_popup": "dashboard.html"
+  },
+  "content_scripts": [
+    { "matches": ["https://fal.ai/tools/background-remover*"], "js": ["sites/fal_background.js"] },
+    {
+      "matches": ["https://geminiwatermarkremover.io/*"],
+      "js": ["sites/gemini_watermark.js"]
+    },
+    {
+      "matches": [
+        "https://chatgpt.com/*"
+      ],
+      "js": [
+        "sites/web_chat.js",
+        "sites/chatgpt_imagegen.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://playground.microsoft.ai/*"
+      ],
+      "js": [
+        "sites/mai_imagegen.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "sites/gemini_watermark_revert.js",
+        "sites/gemini_watermark_hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "sites/gemini_watermark_revert.js",
+        "sites/gemini.js",
+        "sites/web_chat.js",
+        "sites/gemini_imagegen.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://flow.google.com/*"
+      ],
+      "js": [
+        "sites/flow_watermark_revert.js",
+        "sites/flow_watermark_hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://flow.google.com/*"
+      ],
+      "js": [
+        "sites/flow_watermark_revert.js",
+        "sites/flow_imagegen.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://chat.qwen.ai/*"
+      ],
+      "js": [
+        "sites/qwen_imagegen.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://arena.ai/*"],
+      "js": ["sites/web_chat.js", "sites/arena_imagegen.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.photoroom.com/tools/background-remover"
+      ],
+      "js": [
+        "sites/photoroom_imagegen.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuCaCX+vzHMe018wxd+vN0wDp7DahbyGnCcF7kLZflG4sVOgm/YTdaaoODU33kXzpNBARBfxxvxti8P/ZQrAPXcyI45Q0sMJ2skjNmlDFnDLaIDU9+e2fgs6G75Zv/tyQ97xTV7/4vi305sQuZpS6A+DSREkbofk5lnYDl3mvxYAtwgpp00H1TUKQtnGn9Rf+FaLvVHoqYtDmPWtTC07kgEEMhWrdidoLrMaN6g65w5n3jR8WdOUAOMBp2Hl+gUQ2w3Fdsxjl4YOMbhIpByUqW41k2IaQVjk3HhOZTLxxstRU/YtkCl1EDqPOyLvkoFuWTK0SCNCB6VwP7wsSfn5PtwIDAQAB"
+}

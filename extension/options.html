@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TodBotAgent ImageGen · Tuỳ chọn</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 14px/1.5 system-ui, "Segoe UI", sans-serif; margin: 0; padding: 28px; max-width: 860px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 26px 0 8px; }
+  p.sub { margin: 0 0 22px; opacity: .72; }
+  .card { border: 1px solid rgba(127,127,127,.35); border-radius: 12px; padding: 16px 18px; }
+  .row { display: flex; gap: 12px; align-items: flex-start; margin: 10px 0; }
+  .row label { font-weight: 600; }
+  .grow { flex: 1; }
+  .badge { display: inline-block; font: 12px ui-monospace, Consolas, monospace; padding: 1px 7px; border-radius: 999px; border: 1px solid currentColor; }
+  .on { color: #15803d; } .off { color: #a1a1aa; } .err { color: #b91c1c; } .pending { color: #a16207; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid rgba(127,127,127,.25); }
+  th { font-weight: 600; opacity: .75; }
+  code { font: 12px ui-monospace, Consolas, monospace; }
+  ul { margin: 6px 0 0 18px; padding: 0; }
+  li { margin: 3px 0; }
+  .warn { border-color: rgba(185,28,28,.45); background: rgba(185,28,28,.06); }
+  button { font: inherit; padding: 5px 12px; border-radius: 8px; border: 1px solid rgba(127,127,127,.5); background: transparent; cursor: pointer; }
+  button:hover { background: rgba(127,127,127,.15); }
+</style>
+</head>
+<body>
+<h1>Tab ẩn vẫn chạy được với Gemini</h1>
+<p class="sub">Trước đây mỗi job phải mở tab Gemini lên trước (focus vào tab) thì trang mới chịu gửi prompt và tạo ảnh. Giờ trang chạy trong tab nền và tab được “nhìn” như đang active.</p>
+
+<div class="card">
+  <h2 style="margin-top:0">Cơ chế</h2>
+  <ul>
+    <li>Job mở tab Gemini <b>ở chế độ nền</b> ngay cạnh tab bạn đang xem — không cướp màn hình, không đẩy trang lên.</li>
+    <li>Trong suốt job, extension giữ một phiên debugger (DevTools giao thức) gắn vào <b>riêng tab job</b> và bật chế độ mô phỏng focus.</li>
+    <li>Kết quả: <code>document.visibilityState</code> = <code>visible</code>, <code>document.hasFocus()</code> = <code>true</code> cho trang Gemini dù tab đang bị che — chính hai tín hiệu Gemini dùng để chặn gửi khi trang không active.</li>
+    <li>Khi job xong tab đóng lại, phiên debugger được gỡ — mọi thứ trở về bình thường.</li>
+  </ul>
+</div>
+
+<div class="card" style="margin-top:16px">
+  <div class="row">
+    <div class="grow">
+      <label for="shield">Tab ẩn vẫn generate được</label>
+      <div class="sub" style="margin:2px 0 0">Bật: giữ đúng như mô tả trên. Tắt: tab vẫn chạy nền, nhưng Gemini có thể không gửi hoặc tạo ảnh.</div>
+    </div>
+    <label><input id="shield" type="checkbox"> Bật</label>
+  </div>
+  <p id="save" class="sub" style="margin:4px 0 0"></p>
+</div>
+
+<h2>Trạng thái các job đang chạy</h2>
+<p class="sub" style="margin:0 0 8px">Mỗi tab job có trạng thái màn che: <span class="badge on">on</span> là tab đang được “nhìn” như đang hoạt động.</p>
+<table id="tabs"><thead><tr><th>Tab</th><th>Job</th><th>Nhà cung cấp</th><th>Màn che</th></tr></thead><tbody></tbody></table>
+<p id="tabsEmpty" class="sub">Chưa có job nào đang chạy.</p>
+
+<h2>Lưu ý (đọc kỹ)</h2>
+<div class="card warn">
+  <ul>
+    <li><b>Chrome hiện banner đỏ “Chrome đang được tiến trình khác điều khiển / gỡ lỗi trình duyệt này”</b> ở mép trên cửa sổ trong lúc job chạy — đây là điều bắt buộc của Chrome khi một tiến trình khác (DevTools, VSCode…) gắn vào trình duyệt. Không có cách nào ẩn nó từ bên trong extension, và không thể ẩn bằng extension. Banner biến mất khi job đóng tab.</li>
+    <li><b>Không mở DevTools trên tab job</b> trong lúc chạy: DevTools là một phiên debugger thứ hai, extension sẽ mất phiên và job có thể bị kẹt khi chạy nền.</li>
+    <li>Extension ở đây được tải unpacked (developer mode) — nếu nạp bản đóng gói từ Web Store với quyền <code>debugger</code>, Chrome sẽ hiện thêm cảnh báo “Đọc và thay đổi toàn bộ dữ liệu trên các trang web” ở lần cập nhật đầu.</li>
+    <li><b>Chống đánh lừa phía trang:</b> giá trị <code>visibilityState</code>/<code>hasFocus</code> là giả, nhưng <code>event.isTrusted</code> của click gửi vẫn là <code>false</code> vì click do script tạo ra. Muốn click “thật” thì cần bơm sự kiện mức trình duyệt (<code>Input.dispatchMouseEvent</code> / <code>Input.insertText</code> qua debugger) — nếu một ngày Gemini bắt đầu kiểm tra <code>isTrusted</code>/User Activation thì đó là bước tiếp theo, rủi ro là dính “bot detection”.</li>
+    <li><b>Multi-monitor:</b> nếu cửa sổ Chrome đang bị che bởi cửa sổ khác (trên một màn hình khác), trang có thể chuyển sang trạng thái “bị che” dù vẫn “visible”. Job vẫn nhận kết quả bình thường khi tab hiện lại, nhưng để chắc ăn hãy giữ cửa sổ Chrome không bị đè hoàn toàn.</li>
+    <li>Gemini vẫn cần tab chạy trong Chrome đang đăng nhập; tắt hết cửa sổ Chrome sẽ dừng job như trước.</li>
+  </ul>
+</div>
+
+<script src="options.js"></script>
+</body>
+</html>

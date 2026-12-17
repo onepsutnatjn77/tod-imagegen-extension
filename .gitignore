@@ -1,0 +1,16 @@
+# Secrets & machine-local configs (NEVER commit)
+bridge-config.json
+extension/bridge-config.js
+extension-id.txt
+data/
+queue.sqlite*
+*.log
+
+# Backups, caches & release outputs
+*.bak_*
+extension/**/*.bak_*
+__pycache__/
+*.pyc
+_release_out/
+_update_staging/
+*.zip
